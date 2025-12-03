@@ -2,15 +2,11 @@ package com.jannesh.service;
 
 import com.jannesh.dto.EmployeeDTO;
 import com.jannesh.entity.Employee;
-import com.jannesh.entity.LeaveSummary;
 import com.jannesh.repository.EmployeeRepository;
-import com.jannesh.repository.LeaveSummaryRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

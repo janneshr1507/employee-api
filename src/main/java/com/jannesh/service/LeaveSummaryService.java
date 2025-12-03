@@ -1,13 +1,10 @@
 package com.jannesh.service;
 
 import com.jannesh.dto.LeaveSummaryDTO;
-import com.jannesh.dto.LeaveApplicationDTO;
 import com.jannesh.entity.Employee;
 import com.jannesh.entity.LeaveSummary;
-import com.jannesh.entity.LeaveApplication;
 import com.jannesh.repository.EmployeeRepository;
 import com.jannesh.repository.LeaveSummaryRepository;
-import com.jannesh.repository.LeaveApplicationRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;

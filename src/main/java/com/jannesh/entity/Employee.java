@@ -1,6 +1,5 @@
 package com.jannesh.entity;
 
-import com.jannesh.entity.enums.Designation;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
