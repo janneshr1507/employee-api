@@ -17,8 +17,8 @@ public class EmployeeService {
 
     public EmployeeDTO saveEmployee(EmployeeDTO employeeDTO) {
         Employee employee = modelMapper.map(employeeDTO, Employee.class);
+        assignSalaryToEmployee(employee);
         Employee savedEmployee = employeeRepo.save(employee);
-        System.out.println(savedEmployee.toString());
         leaveSummaryService.saveLeaveSummary(savedEmployee.getId());
         return modelMapper.map(savedEmployee, EmployeeDTO.class);
     }
@@ -29,11 +29,13 @@ public class EmployeeService {
     }
 
     public EmployeeDTO updateEmployee(EmployeeDTO employeeDTO) {
+        Employee employee = modelMapper.map(employeeDTO, Employee.class);
         Employee fetchedEmployee = findById(employeeDTO.getId());
-        if(!employeeDTO.getDesignation().equals(fetchedEmployee.getDesignation())) {
-            leaveSummaryService.updateLeaveSummary(fetchedEmployee.getId(), fetchedEmployee.getDesignation(), employeeDTO.getDesignation());
+        if(!employee.getDesignation().equals(fetchedEmployee.getDesignation())) {
+            leaveSummaryService.updateLeaveSummary(fetchedEmployee.getId(), fetchedEmployee.getDesignation(), employee.getDesignation());
+            assignSalaryToEmployee(employee);
         }
-        modelMapper.map(employeeDTO, fetchedEmployee);
+        modelMapper.map(employee, fetchedEmployee);
         Employee updatedEmployee = employeeRepo.save(fetchedEmployee);
         return modelMapper.map(updatedEmployee, EmployeeDTO.class);
     }
@@ -41,6 +43,17 @@ public class EmployeeService {
     public void deleteEmployee(Long empId) {
         leaveSummaryService.deleteLeaveSummary(empId);
         employeeRepo.deleteById(empId);
+    }
+
+    public void assignSalaryToEmployee(Employee employee) {
+        switch (employee.getDesignation()) {
+            case "trainee" -> employee.setSalary(25000);
+            case "software-engineer" -> employee.setSalary(30000);
+            case "senior-software-engineer" -> employee.setSalary(35000);
+            case "team-lead" -> employee.setSalary(40000);
+            case "manager" -> employee.setSalary(50000);
+            default -> employee.setSalary(20000);
+        }
     }
 
     public Employee findById(Long empId) {
