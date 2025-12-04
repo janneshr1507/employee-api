@@ -4,6 +4,7 @@ import com.jannesh.dto.AttendanceDTO;
 import com.jannesh.entity.Attendance;
 import com.jannesh.repository.AttendanceRepository;
 import com.jannesh.repository.EmployeeRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
@@ -37,10 +38,10 @@ public class AttendanceService {
 
         if(!employeeRepo.existsById(empId))
             throw new RuntimeException("Employee with the empId does not exists");
-        if(!attendanceRepo.existsByEmpIdAndDate(empId, LocalDate.now()))
-            throw new RuntimeException("Without login, you cannot logout");
 
-        Attendance attendance = attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now());
+        Attendance attendance = attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now())
+                .orElseThrow(() -> new EntityNotFoundException("Without login you cannot logout"));
+
         if(attendance.getLastClockOut() != null) throw new RuntimeException("Already logged out, cannot perform logout again");
         attendance.setLastClockOut(LocalTime.now());
 
@@ -55,8 +56,9 @@ public class AttendanceService {
     }
 
     public AttendanceDTO getTodayAttendance(Long empId) {
-        if(!attendanceRepo.existsByEmpIdAndDate(empId, LocalDate.now())) throw new RuntimeException("No activity of employee for that day");
-        return modelMapper.map(attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now()), AttendanceDTO.class);
+        Attendance attendance = attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now())
+                .orElseThrow(() -> new EntityNotFoundException("No activity of the employee for the day"));
+        return modelMapper.map(attendance, AttendanceDTO.class);
     }
 
 }
