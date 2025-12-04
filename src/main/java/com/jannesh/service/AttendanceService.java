@@ -57,7 +57,7 @@ public class AttendanceService {
 
     public AttendanceDTO getTodayAttendance(Long empId) {
         Attendance attendance = attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now())
-                .orElseThrow(() -> new RuntimeException("No activity of the employee for the day"));
+                .orElseThrow(() -> new EntityNotFoundException("No activity found for the day of that employee"));
         return modelMapper.map(attendance, AttendanceDTO.class);
     }
 
