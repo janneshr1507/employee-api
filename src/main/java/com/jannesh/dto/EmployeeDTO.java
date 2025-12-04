@@ -10,4 +10,5 @@ public class EmployeeDTO {
     private String designation;
     private String email;
     private String contact;
+    private long salary;
 }

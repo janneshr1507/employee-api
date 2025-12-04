@@ -18,4 +18,5 @@ public class Employee {
     private String designation;
     private String email;
     private String contact;
+    private long salary;
 }
