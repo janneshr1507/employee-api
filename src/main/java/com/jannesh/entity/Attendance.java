@@ -20,7 +20,7 @@ public class Attendance {
 
     private Long empId;
     private LocalDate date;
-    private LocalTime clockIn;
-    private LocalTime clockOut;
+    private LocalTime lastClockIn;
+    private LocalTime lastClockOut;
     private LocalTime workHours;
 }

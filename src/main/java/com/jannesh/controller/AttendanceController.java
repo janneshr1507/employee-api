@@ -24,4 +24,9 @@ public class AttendanceController {
     public AttendanceDTO markLogout(@PathVariable("empId") Long empId) {
         return attendanceService.markLogout(empId);
     }
+
+    @GetMapping("/get-today-attendance/{empId}")
+    public AttendanceDTO getTodayAttendance(@PathVariable("empId") Long empId) {
+        return attendanceService.getTodayAttendance(empId);
+    }
 }
