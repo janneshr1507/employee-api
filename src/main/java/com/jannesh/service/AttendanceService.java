@@ -23,7 +23,7 @@ public class AttendanceService {
     public AttendanceDTO markLogin(Long empId) {
 
         if(!employeeRepo.existsById(empId))
-            throw new RuntimeException("Employee with the empId does not exists");
+            throw new EntityNotFoundException("Employee with the empId does not exists");
         if(attendanceRepo.existsByEmpIdAndDate(empId, LocalDate.now()))
             throw new RuntimeException("Already logged in, cannot login again");
 
@@ -37,10 +37,10 @@ public class AttendanceService {
     public AttendanceDTO markLogout(Long empId) {
 
         if(!employeeRepo.existsById(empId))
-            throw new RuntimeException("Employee with the empId does not exists");
+            throw new EntityNotFoundException("Employee with the empId does not exists");
 
         Attendance attendance = attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now())
-                .orElseThrow(() -> new EntityNotFoundException("Without login you cannot logout"));
+                .orElseThrow(() -> new RuntimeException("Without login you cannot logout"));
 
         if(attendance.getLastClockOut() != null) throw new RuntimeException("Already logged out, cannot perform logout again");
         attendance.setLastClockOut(LocalTime.now());
@@ -57,7 +57,7 @@ public class AttendanceService {
 
     public AttendanceDTO getTodayAttendance(Long empId) {
         Attendance attendance = attendanceRepo.findByEmpIdAndDate(empId, LocalDate.now())
-                .orElseThrow(() -> new EntityNotFoundException("No activity of the employee for the day"));
+                .orElseThrow(() -> new RuntimeException("No activity of the employee for the day"));
         return modelMapper.map(attendance, AttendanceDTO.class);
     }
 
